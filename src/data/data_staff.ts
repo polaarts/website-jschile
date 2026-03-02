@@ -63,9 +63,18 @@ export const DATA_STAFF: StaffMember[] = [
       'https://images.ctfassets.net/1kfhsqlc8ewi/3Ke2I6VkZh0FiEPkkyjagN/32a4ae2ce8ad8e516990f51478d7ca4e/foto-leslie.jpeg?fm=webp',
     isExStaff: true,
   },
-  // Actuales Staff
   {
     id: '6',
+    fullName: 'Cecilia Geraldo',
+    linkedin: 'https://www.linkedin.com/in/ceciliageraldo/',
+    date: '2023 - 2025',
+    role: 'Staff',
+    imageUrl: '/assets/staff/staff-cecilia-geraldo.jpeg',
+    isExStaff: true,
+  },
+  // Actuales Staff
+  {
+    id: '7',
     fullName: 'Ricardo Castillo',
     linkedin: '#',
     date: '2023 - Presente',
@@ -75,7 +84,7 @@ export const DATA_STAFF: StaffMember[] = [
     isExStaff: false,
   },
   {
-    id: '7',
+    id: '8',
     fullName: 'Fabián Arismendi',
     linkedin: 'https://www.linkedin.com/in/fabianko',
     website: 'https://fabianko.com/',
@@ -88,7 +97,7 @@ export const DATA_STAFF: StaffMember[] = [
     isExStaff: false,
   },
   {
-    id: '8',
+    id: '9',
     fullName: 'Armando Rivas',
     linkedin: 'https://www.linkedin.com/in/armandorivasv/',
     website: 'https://www.armandorivasv.dev/',
@@ -99,7 +108,7 @@ export const DATA_STAFF: StaffMember[] = [
     isExStaff: false,
   },
   {
-    id: '9',
+    id: '10',
     fullName: 'Samuel Angulo',
     linkedin: 'https://www.linkedin.com/in/samuel-angulo/',
     email: 'samuel@jschile.org',
@@ -109,7 +118,7 @@ export const DATA_STAFF: StaffMember[] = [
     isExStaff: false,
   },
   {
-    id: '10',
+    id: '11',
     fullName: 'Mapachito',
     email: 'mapachitodev@gmail.com',
     date: '2026 - Presente',
@@ -118,7 +127,7 @@ export const DATA_STAFF: StaffMember[] = [
     isExStaff: false,
   },
   {
-    id: '11',
+    id: '12',
     fullName: 'Carlos Armando',
     email: 'carlos.armandor28@gmail.com',
     date: '2026 - Presente',
