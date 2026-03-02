@@ -95,7 +95,7 @@ export const DATA_STAFF: StaffMember[] = [
     email: 'armandor@jschile.org',
     date: '2026 - Presente',
     role: 'Staff',
-    imageUrl: '/assets/staff/staff-armando-rivas.jpg',
+    imageUrl: '/assets/staff/staff-armando-rivas-dev.jpg',
     isExStaff: false,
   },
   {
