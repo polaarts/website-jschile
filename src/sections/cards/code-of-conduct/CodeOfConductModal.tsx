@@ -4,6 +4,16 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
+import {
+  ExclamationTriangleIcon,
+  HandRaisedIcon,
+  HeartIcon,
+  MapIcon,
+  MapPinIcon,
+  NoSymbolIcon,
+  SparklesIcon,
+  ShieldExclamationIcon,
+} from '@heroicons/react/24/solid';
 
 interface CodeOfConductModalProps {
   open: boolean;
@@ -19,12 +29,29 @@ const modalStyle = {
   maxHeight: '90vh',
   overflowY: 'auto',
   bgcolor: 'background.paper',
-  borderRadius: 4,
+  borderRadius: 2,
   boxShadow: 24,
   p: { xs: 4, sm: 6 },
   display: 'flex',
   flexDirection: 'column',
   outline: 'none',
+  scrollbarWidth: 'thin',
+  scrollbarColor: 'rgba(0,0,0,0.35) transparent',
+  '&::-webkit-scrollbar': {
+    width: '10px',
+  },
+  '&::-webkit-scrollbar-track': {
+    background: 'transparent',
+  },
+  '&::-webkit-scrollbar-thumb': {
+    backgroundColor: 'rgba(0,0,0,0.35)',
+    borderRadius: '12px',
+    border: '2px solid transparent',
+    backgroundClip: 'content-box',
+  },
+  '&::-webkit-scrollbar-thumb:hover': {
+    backgroundColor: 'rgba(0,0,0,0.5)',
+  },
 };
 
 export const CodeOfConductModal: React.FC<CodeOfConductModalProps> = ({
@@ -54,17 +81,20 @@ export const CodeOfConductModal: React.FC<CodeOfConductModalProps> = ({
           component='h2'
           fontWeight='bold'
           gutterBottom
+          sx={{ display: 'flex', alignItems: 'center', gap: 1 }}
         >
-          Código de Conducta 🤝
+          <HandRaisedIcon width={28} height={28} />
+          Código de Conducta
         </Typography>
 
         <Box id='code-of-conduct-modal-description' sx={{ mt: 2 }}>
           <Typography
             variant='h6'
             fontWeight='bold'
-            sx={{ mt: 3, mb: 1, color: '#000000' }}
+            sx={{ mt: 3, mb: 1, color: '#000000', display: 'flex', alignItems: 'center', gap: 1 }}
           >
-            La versión más corta de todas ✨
+            <SparklesIcon width={18} height={18} />
+            La versión más corta de todas
           </Typography>
           <Typography
             variant='body1'
@@ -73,15 +103,16 @@ export const CodeOfConductModal: React.FC<CodeOfConductModalProps> = ({
           >
             ¿Has visto como luego de algunos eventos, todos terminan hablando de
             “aquella persona” que causó un mal rato a uno o más asistentes?. Que
-            no sea de ti de quien hablen 🙂
+            no sea de ti de quien hablen.
           </Typography>
 
           <Typography
             variant='h6'
             fontWeight='bold'
-            sx={{ mt: 4, mb: 1, color: '#000000' }}
+            sx={{ mt: 4, mb: 1, color: '#000000', display: 'flex', alignItems: 'center', gap: 1 }}
           >
-            La versión no tan corta 📌
+            <MapPinIcon width={18} height={18} />
+            La versión no tan corta
           </Typography>
           <Typography
             variant='body1'
@@ -96,15 +127,19 @@ export const CodeOfConductModal: React.FC<CodeOfConductModalProps> = ({
             raza, orientación sexual, capacidades, apariencia física y/o
             creencias. No toleramos el acoso bajo ningún tipo, forma ni
             contexto, directa o indirectamente. Cualquier participante que viole
-            estas reglas será sancionado y expulsado de este y futuros eventos 🚫
+            estas reglas será sancionado y expulsado de este y futuros eventos.
+            <Box component='span' sx={{ display: 'inline-flex', ml: 1, verticalAlign: 'middle' }}>
+              <NoSymbolIcon width={18} height={18} />
+            </Box>
           </Typography>
 
           <Typography
             variant='h6'
             fontWeight='bold'
-            sx={{ mt: 4, mb: 1, color: '#000000' }}
+            sx={{ mt: 4, mb: 1, color: '#000000', display: 'flex', alignItems: 'center', gap: 1 }}
           >
-            La versión más larga ¿Qué se entiende por acoso? 🧭
+            <MapIcon width={18} height={18} />
+            La versión más larga ¿Qué se entiende por acoso?
           </Typography>
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
             <Typography
@@ -118,7 +153,10 @@ export const CodeOfConductModal: React.FC<CodeOfConductModalProps> = ({
               creación y/o reproducción de imágenes de contenido sexual en
               espacios públicos, intimidación física y/o verbal, acecho,
               interrupciones groseras de charlas y/o contacto físico
-              inapropiado 🚨
+              inapropiado.
+              <Box component='span' sx={{ display: 'inline-flex', ml: 1, verticalAlign: 'middle' }}>
+                <ExclamationTriangleIcon width={18} height={18} />
+              </Box>
             </Typography>
             <Typography
               variant='body1'
@@ -129,7 +167,10 @@ export const CodeOfConductModal: React.FC<CodeOfConductModalProps> = ({
               comportamiento relacionado a lo anterior que sea visto durante un
               evento, sea detenido inmediatamente por quien(es) lo realizan.
               Adicionalmente, quienes atenten contra este código de conducta,
-              podrán ser expulsados de este y futuros eventos ⚠️
+              podrán ser expulsados de este y futuros eventos.
+              <Box component='span' sx={{ display: 'inline-flex', ml: 1, verticalAlign: 'middle' }}>
+                <ShieldExclamationIcon width={18} height={18} />
+              </Box>
             </Typography>
             <Typography
               variant='body1'
@@ -142,7 +183,10 @@ export const CodeOfConductModal: React.FC<CodeOfConductModalProps> = ({
               se identificarán oportunamente al comienzo de cada instancia. Si
               es necesario, la organización ayudará a contactar autoridades
               policiales y/o proveerá cualquier tipo de asistencia necesaria
-              para remediar la situación 🆘
+              para remediar la situación.
+              <Box component='span' sx={{ display: 'inline-flex', ml: 1, verticalAlign: 'middle' }}>
+                <ShieldExclamationIcon width={18} height={18} />
+              </Box>
             </Typography>
             <Typography
               variant='body1'
@@ -151,7 +195,10 @@ export const CodeOfConductModal: React.FC<CodeOfConductModalProps> = ({
             >
               Somos una comunidad inclusiva que valora la diversidad. Si no
               estás de acuerdo con esto, probablemente no debas estar en
-              nuestros eventos 💛
+              nuestros eventos.
+              <Box component='span' sx={{ display: 'inline-flex', ml: 1, verticalAlign: 'middle' }}>
+                <HeartIcon width={18} height={18} />
+              </Box>
             </Typography>
           </Box>
         </Box>
