@@ -16,16 +16,17 @@ const Footer = () => {
       id='contacto'
       component='footer'
       sx={{
-        bgcolor: '#FFFFFF',
-        color: 'black',
-        py: { xs: 1.5, md: 2 },
-        px: { xs: 2, md: 4 },
-        borderRadius: '32px',
+        bgcolor: 'transparent',
+        color: '#FFFFFF',
+        py: { xs: 2, md: 3 },
+        px: { xs: 0, md: 0 },
+        borderRadius: 0,
+        borderTop: '1px solid rgba(255,255,255,0.14)',
         display: 'flex',
-        flexDirection: { xs: 'column', md: 'row' },
+        flexDirection: { xs: 'column', lg: 'row' },
         alignItems: 'center',
         justifyContent: 'space-between',
-        gap: { xs: 1, md: 2 },
+        gap: { xs: 1.5, md: 2 },
       }}
     >
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
@@ -42,7 +43,7 @@ const Footer = () => {
         <Typography
           sx={{
             fontWeight: 950,
-            color: 'black',
+            color: '#FFFFFF',
             fontSize: { xs: '1rem', md: '1.2rem' },
             letterSpacing: '-0.04em',
           }}
@@ -55,8 +56,8 @@ const Footer = () => {
         variant='body2'
         sx={{
           fontWeight: 500,
-          color: '#666',
-          fontSize: '0.75rem',
+          color: 'rgba(255,255,255,0.7)',
+          fontSize: '0.8rem',
         }}
       >
         Comunidad de JavaScript • Desde 2013
@@ -69,7 +70,7 @@ const Footer = () => {
           target='_blank'
           rel='noopener noreferrer'
           component='a'
-          sx={{ color: '#000' }}
+          sx={{ color: 'rgba(255,255,255,0.8)', '&:hover': { color: '#F0DB4F' } }}
         >
           <GitHubIcon sx={{ fontSize: 18 }} />
         </IconButton>
@@ -79,7 +80,7 @@ const Footer = () => {
           target='_blank'
           rel='noopener noreferrer'
           component='a'
-          sx={{ color: '#000' }}
+          sx={{ color: 'rgba(255,255,255,0.8)', '&:hover': { color: '#F0DB4F' } }}
         >
           <LinkedInIcon sx={{ fontSize: 18 }} />
         </IconButton>
@@ -89,7 +90,7 @@ const Footer = () => {
           target='_blank'
           rel='noopener noreferrer'
           component='a'
-          sx={{ color: '#000' }}
+          sx={{ color: 'rgba(255,255,255,0.8)', '&:hover': { color: '#F0DB4F' } }}
         >
           <TwitterIcon sx={{ fontSize: 18 }} />
         </IconButton>
@@ -97,19 +98,27 @@ const Footer = () => {
           size='small'
           href='mailto:contacto@jschile.org'
           component='a'
-          sx={{ color: '#000' }}
+          sx={{ color: 'rgba(255,255,255,0.8)', '&:hover': { color: '#F0DB4F' } }}
         >
           <MailIcon sx={{ fontSize: 18 }} />
         </IconButton>
       </Box>
 
-      <Typography variant='caption' sx={{ fontWeight: 500, color: '#999', fontSize: '0.65rem' }}>
+      <Typography
+        variant='caption'
+        sx={{
+          fontWeight: 500,
+          color: 'rgba(255,255,255,0.55)',
+          fontSize: '0.7rem',
+          textAlign: { xs: 'center', lg: 'right' },
+        }}
+      >
         © 2026 JavaScript Chile • Desarrollado por{' '}
         <Link
           href='https://www.armandorivasv.dev/'
           target='_blank'
           rel='noopener noreferrer'
-          color='inherit'
+          color='rgba(255,255,255,0.72)'
           underline='hover'
         >
           ArmandoRivasV
