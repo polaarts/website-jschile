@@ -1,28 +1,29 @@
 'use client';
 
 import React, { useState } from 'react';
-import { CardActions } from '@mui/material';
 import { OurStoryModal } from './OurStoryModal';
 import { AnimatedButton } from '@/components/AnimatedButton';
-import { AnimatedCard } from '@/components/AnimatedCard';
 
 export const OurStory = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
     <>
-      <AnimatedCard sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-        <CardActions sx={{ p: 2 }}>
-          <AnimatedButton
-            variant='contained'
-            color='secondary'
-            fullWidth
-            onClick={() => setIsModalOpen(true)}
-          >
-            Conoce Nuestra Historia
-          </AnimatedButton>
-        </CardActions>
-      </AnimatedCard>
+      <AnimatedButton
+        variant='contained'
+        fullWidth
+        onClick={() => setIsModalOpen(true)}
+        sx={{
+          width: '100%',
+          height: '100%',
+          minHeight: 80,
+          borderRadius: '999px',
+          px: 3,
+          py: 3,
+        }}
+      >
+        Conoce Nuestra Historia
+      </AnimatedButton>
 
       <OurStoryModal open={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </>
