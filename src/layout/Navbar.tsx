@@ -17,12 +17,39 @@ import ListItemButton from '@mui/material/ListItemButton';
 import ListItemText from '@mui/material/ListItemText';
 import { AnimatedButton } from '@/components/AnimatedButton';
 import { CommunityJoinModal } from '@/components/CommunityJoinModal';
+import { CallForSpeakerModalForm } from '@/sections/cards/call-for-speaker/CallForSpeakerModal';
+import { OurStoryModal } from '@/sections/cards/our-story/OurStoryModal';
+import { CodeOfConductModal } from '@/sections/cards/code-of-conduct/CodeOfConductModal';
+import { GalleryModal } from '@/sections/cards/gallery/GalleryModal';
 
 const DRAWER_WIDTH = 250;
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [isCommunityModalOpen, setIsCommunityModalOpen] = React.useState(false);
+  const [isSpeakerModalOpen, setIsSpeakerModalOpen] = React.useState(false);
+  const [isStoryModalOpen, setIsStoryModalOpen] = React.useState(false);
+  const [isValuesModalOpen, setIsValuesModalOpen] = React.useState(false);
+  const [isMomentsModalOpen, setIsMomentsModalOpen] = React.useState(false);
+
+  const navLinks = [
+    {
+      label: 'Envía tu Propuesta',
+      onClick: () => setIsSpeakerModalOpen(true),
+    },
+    {
+      label: 'Conoce Nuestra Historia',
+      onClick: () => setIsStoryModalOpen(true),
+    },
+    {
+      label: 'Lee Nuestros Valores',
+      onClick: () => setIsValuesModalOpen(true),
+    },
+    {
+      label: 'Revive los Momentos',
+      onClick: () => setIsMomentsModalOpen(true),
+    },
+  ];
 
   const handleDrawerToggle = () => {
     setMobileOpen((prevState) => !prevState);
@@ -30,7 +57,6 @@ const Navbar = () => {
 
   const drawer = (
     <Box
-      onClick={handleDrawerToggle}
       sx={{
         textAlign: 'center',
         bgcolor: '#0B0B0B',
@@ -61,21 +87,49 @@ const Navbar = () => {
           Chile
         </Typography>
       </Box>
-      <List></List>
+      <List>
+        {navLinks.map((item) => (
+          <ListItem key={item.label} disablePadding>
+            <ListItemButton
+              onClick={() => {
+                item.onClick();
+                setMobileOpen(false);
+              }}
+              sx={{ textAlign: 'center' }}
+            >
+              <ListItemText
+                primary={item.label}
+                primaryTypographyProps={{
+                  fontWeight: 700,
+                  fontSize: '0.95rem',
+                  color: '#FFFFFF',
+                }}
+              />
+            </ListItemButton>
+          </ListItem>
+        ))}
+      </List>
       <Box sx={{ mt: 4 }}>
         <AnimatedButton
           onClick={() => setIsCommunityModalOpen(true)}
           variant='contained'
-          color='primary'
-          hoverColor='#FFE970'
+          hoverColor='rgba(240, 219, 79, 0.12)'
           disableElevation
           sx={{
-            fontWeight: 800,
-            px: 4,
+            fontWeight: 700,
+            px: 3,
             py: 1,
-            borderRadius: 100,
-            bgcolor: '#F0DB4F',
-            color: 'black',
+            borderRadius: 2,
+            backgroundColor: 'rgba(255, 255, 255, 0.04)',
+            color: '#FFFFFF',
+            border: '1px solid rgba(255, 255, 255, 0.25)',
+            boxShadow: 'none',
+            '&:hover': {
+              backgroundColor: 'rgba(240, 219, 79, 0.12)',
+              color: '#F0DB4F',
+              borderColor: 'rgba(240, 219, 79, 0.6)',
+              boxShadow: 'none',
+            },
           }}
         >
           Unirse a la Comunidad
@@ -130,7 +184,27 @@ const Navbar = () => {
               </Link>
             </Box>
 
-            <Box sx={{ display: { xs: 'none', md: 'flex' }, gap: 4 }}>
+            <Box sx={{ display: { xs: 'none', md: 'flex' }, gap: 1 }}>
+              {navLinks.map((item) => (
+                <Button
+                  key={item.label}
+                  onClick={item.onClick}
+                  sx={{
+                    color: '#FFFFFF',
+                    fontWeight: 700,
+                    textTransform: 'none',
+                    borderRadius: 999,
+                    px: 2,
+                    py: 1,
+                    '&:hover': {
+                      color: '#F0DB4F',
+                      bgcolor: 'rgba(240, 219, 79, 0.12)',
+                    },
+                  }}
+                >
+                  {item.label}
+                </Button>
+              ))}
             </Box>
 
             {/* Action Buttons & Mobile Menu Toggle */}
@@ -138,18 +212,25 @@ const Navbar = () => {
               <AnimatedButton
                 onClick={() => setIsCommunityModalOpen(true)}
                 variant='contained'
-                color='primary'
-                hoverColor='#FFE970'
+                hoverColor='rgba(240, 219, 79, 0.12)'
                 disableElevation
                 sx={{
                   display: { xs: 'none', sm: 'block' },
-                  fontWeight: 950,
-                  px: 4,
-                  py: 1.5,
-                  borderRadius: 100,
-                  fontSize: '1rem',
-                  bgcolor: '#F0DB4F',
-                  color: 'black',
+                  fontWeight: 700,
+                  px: 3,
+                  py: 1,
+                  borderRadius: 2,
+                  fontSize: '0.95rem',
+                  backgroundColor: 'rgba(255, 255, 255, 0.04)',
+                  color: '#FFFFFF',
+                  border: '1px solid rgba(255, 255, 255, 0.25)',
+                  boxShadow: 'none',
+                  '&:hover': {
+                    backgroundColor: 'rgba(240, 219, 79, 0.12)',
+                    color: '#F0DB4F',
+                    borderColor: 'rgba(240, 219, 79, 0.6)',
+                    boxShadow: 'none',
+                  },
                 }}
               >
                 Unirse a la Comunidad
@@ -194,6 +275,22 @@ const Navbar = () => {
       <CommunityJoinModal
         open={isCommunityModalOpen}
         onClose={() => setIsCommunityModalOpen(false)}
+      />
+      <CallForSpeakerModalForm
+        open={isSpeakerModalOpen}
+        onClose={() => setIsSpeakerModalOpen(false)}
+      />
+      <OurStoryModal
+        open={isStoryModalOpen}
+        onClose={() => setIsStoryModalOpen(false)}
+      />
+      <CodeOfConductModal
+        open={isValuesModalOpen}
+        onClose={() => setIsValuesModalOpen(false)}
+      />
+      <GalleryModal
+        open={isMomentsModalOpen}
+        onClose={() => setIsMomentsModalOpen(false)}
       />
     </>
   );
