@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import Box from '@mui/material/Box';
 import { StaffMember } from '@/data/data_staff';
@@ -52,6 +52,10 @@ export const StaffCarousel: React.FC<StaffCarouselProps> = ({
         width: '100%',
         overflow: 'hidden',
         py: 1,
+        maskImage:
+          'linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)',
+        WebkitMaskImage:
+          'linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)',
       }}
     >
       <motion.div
@@ -89,32 +93,6 @@ export const StaffCarousel: React.FC<StaffCarouselProps> = ({
           </Box>
         ))}
       </motion.div>
-
-      {/* Gradientes en los bordes para efecto fade */}
-      <Box
-        sx={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100px',
-          height: '100%',
-          background: 'linear-gradient(to right, white, transparent)',
-          pointerEvents: 'none',
-          zIndex: 1,
-        }}
-      />
-      <Box
-        sx={{
-          position: 'absolute',
-          top: 0,
-          right: 0,
-          width: '100px',
-          height: '100%',
-          background: 'linear-gradient(to left, white, transparent)',
-          pointerEvents: 'none',
-          zIndex: 1,
-        }}
-      />
     </Box>
   );
 };

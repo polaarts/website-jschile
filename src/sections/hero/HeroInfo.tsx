@@ -14,7 +14,7 @@ export const HeroInfo = () => {
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
-        p: 4,
+        p: { xs: 4, md: 6 },
         position: 'relative',
         overflow: 'hidden',
         border: 'none',
