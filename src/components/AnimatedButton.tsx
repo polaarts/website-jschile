@@ -2,7 +2,6 @@
 
 import * as React from 'react';
 import Button, { ButtonProps } from '@mui/material/Button';
-import { motion } from 'framer-motion';
 
 type AnimatedButtonProps = ButtonProps & {
   hoverColor?: string;
@@ -14,62 +13,35 @@ export const AnimatedButton = ({
   children,
   hoverColor = '#F0DB4F',
   sx,
-  onMouseEnter,
-  onMouseLeave,
-  onFocus,
-  onBlur,
-  disabled,
   ...props
 }: AnimatedButtonProps) => {
-  const [isActive, setIsActive] = React.useState(false);
-
   return (
     <Button
       {...props}
-      disabled={disabled}
-      onMouseEnter={(event) => {
-        if (!disabled) setIsActive(true);
-        onMouseEnter?.(event);
-      }}
-      onMouseLeave={(event) => {
-        setIsActive(false);
-        onMouseLeave?.(event);
-      }}
-      onFocus={(event) => {
-        if (!disabled) setIsActive(true);
-        onFocus?.(event);
-      }}
-      onBlur={(event) => {
-        setIsActive(false);
-        onBlur?.(event);
-      }}
       sx={[
         {
-          position: 'relative',
-          overflow: 'hidden',
-          isolation: 'isolate',
-          transition: 'color 0.25s ease',
+          backgroundColor: '#111111',
+          color: '#F0DB4F',
+          border: '2px solid #F0DB4F',
+          boxShadow: '0 0 0 1px rgba(240, 219, 79, 0.2)',
+          transition: 'all 0.2s ease',
+          transform: 'scale(1)',
           '&:hover': {
+            backgroundColor: hoverColor,
             color: '#000000',
+            borderColor: '#000000',
+            boxShadow: '0 8px 20px rgba(0, 0, 0, 0.22)',
+            transform: 'scale(1.02)',
+          },
+          '&:focus-visible': {
+            outline: '2px solid #F0DB4F',
+            outlineOffset: 2,
           },
         },
         ...(Array.isArray(sx) ? sx : [sx]),
       ]}
     >
-      <motion.span
-        aria-hidden
-        animate={{ scaleX: isActive ? 1 : 0 }}
-        transition={{ duration: 0.35, ease: 'easeOut' }}
-        style={{
-          position: 'absolute',
-          inset: 0,
-          backgroundColor: hoverColor,
-          transformOrigin: 'left center',
-          zIndex: 0,
-          pointerEvents: 'none',
-        }}
-      />
-      <span style={{ position: 'relative', zIndex: 1 }}>{children}</span>
+      {children}
     </Button>
   );
 };
