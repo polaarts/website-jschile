@@ -8,6 +8,7 @@ import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
 import ImageList from '@mui/material/ImageList';
 import ImageListItem from '@mui/material/ImageListItem';
+import { CameraIcon, SparklesIcon } from '@heroicons/react/24/solid';
 import { AnimatedButton } from '@/components/AnimatedButton';
 
 interface GalleryModalProps {
@@ -29,6 +30,23 @@ const modalStyle = {
   p: 4,
   overflow: 'auto',
   outline: 'none',
+  scrollbarWidth: 'thin',
+  scrollbarColor: 'rgba(0,0,0,0.35) transparent',
+  '&::-webkit-scrollbar': {
+    width: '10px',
+  },
+  '&::-webkit-scrollbar-track': {
+    background: 'transparent',
+  },
+  '&::-webkit-scrollbar-thumb': {
+    backgroundColor: 'rgba(0,0,0,0.35)',
+    borderRadius: '12px',
+    border: '2px solid transparent',
+    backgroundClip: 'content-box',
+  },
+  '&::-webkit-scrollbar-thumb:hover': {
+    backgroundColor: 'rgba(0,0,0,0.5)',
+  },
 };
 
 const itemData = [
@@ -101,14 +119,18 @@ export const GalleryModal: React.FC<GalleryModalProps> = ({
           variant='h4'
           component='h2'
           fontWeight='bold'
-          sx={{ mb: 2 }}
+          sx={{ mb: 2, display: 'flex', alignItems: 'center', gap: 1 }}
         >
-          📸 Galería de Eventos
+          <CameraIcon width={28} height={28} />
+          Galería de Eventos
         </Typography>
 
         <Typography variant='body1' color='text.secondary' sx={{ mb: 3 }}>
           Revive los mejores momentos de nuestros meetups y conferencias. 
-          Inspiración y aprendizaje en cada encuentro. 🎉
+          Inspiración y aprendizaje en cada encuentro.
+          <Box component='span' sx={{ display: 'inline-flex', ml: 1, verticalAlign: 'middle' }}>
+            <SparklesIcon width={18} height={18} />
+          </Box>
         </Typography>
 
         <Box sx={{ width: '100%', mb: 3 }}>

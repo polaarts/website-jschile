@@ -4,6 +4,7 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
+import { MegaphoneIcon, RocketLaunchIcon } from '@heroicons/react/24/solid';
 import { AnimatedButton } from '@/components/AnimatedButton';
 
 interface CallForSpeakerModalProps {
@@ -20,12 +21,29 @@ const modalStyle = {
   maxHeight: '90vh',
   overflowY: 'auto',
   bgcolor: 'background.paper',
-  borderRadius: 4,
+  borderRadius: 2,
   boxShadow: 24,
   p: { xs: 4, sm: 6 },
   display: 'flex',
   flexDirection: 'column',
   outline: 'none',
+  scrollbarWidth: 'thin',
+  scrollbarColor: 'rgba(0,0,0,0.35) transparent',
+  '&::-webkit-scrollbar': {
+    width: '10px',
+  },
+  '&::-webkit-scrollbar-track': {
+    background: 'transparent',
+  },
+  '&::-webkit-scrollbar-thumb': {
+    backgroundColor: 'rgba(0,0,0,0.35)',
+    borderRadius: '12px',
+    border: '2px solid transparent',
+    backgroundClip: 'content-box',
+  },
+  '&::-webkit-scrollbar-thumb:hover': {
+    backgroundColor: 'rgba(0,0,0,0.5)',
+  },
 };
 
 export const CallForSpeakerModalForm: React.FC<CallForSpeakerModalProps> = ({
@@ -55,9 +73,15 @@ export const CallForSpeakerModalForm: React.FC<CallForSpeakerModalProps> = ({
           component='h2'
           fontWeight='bold'
           gutterBottom
-          sx={{ pr: 3 }}
+          sx={{
+            pr: 3,
+            display: 'flex',
+            alignItems: 'center',
+            gap: 1,
+          }}
         >
-          Postular como Speaker 🎤
+          <MegaphoneIcon width={28} height={28} />
+          Postular como Speaker
         </Typography>
 
         <Typography
@@ -66,7 +90,10 @@ export const CallForSpeakerModalForm: React.FC<CallForSpeakerModalProps> = ({
           sx={{ mb: 4, lineHeight: 1.6 }}
         >
           Próximamente abriremos el Call for Speakers para nuestro próximo evento. 
-          ¡Mantente atento a nuestras redes sociales para más información! 🚀
+          ¡Mantente atento a nuestras redes sociales para más información!
+          <Box component='span' sx={{ display: 'inline-flex', ml: 1, verticalAlign: 'middle' }}>
+            <RocketLaunchIcon width={18} height={18} />
+          </Box>
         </Typography>
 
         <AnimatedButton

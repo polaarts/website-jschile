@@ -5,6 +5,7 @@ import Container from '@mui/material/Container';
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
 import { keyframes } from '@mui/material/styles';
+import { SparklesIcon } from '@heroicons/react/24/solid';
 
 const HALL_OF_FAME = [
   {
@@ -201,7 +202,8 @@ const HomeHallOfFame = () => {
                 gap: 1,
               }}
             >
-              ✨ ¿Quieres aparecer aquí? Participa activamente en nuestros
+              <SparklesIcon width={16} height={16} />
+              ¿Quieres aparecer aquí? Participa activamente en nuestros
               eventos y actividades
             </Typography>
           </Box>

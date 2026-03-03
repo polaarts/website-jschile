@@ -24,6 +24,8 @@ const modalStyle = {
   left: '50%',
   transform: 'translate(-50%, -50%)',
   width: { xs: '90%', sm: 400 },
+  maxHeight: '90vh',
+  overflowY: 'auto',
   bgcolor: 'background.paper',
   borderRadius: 2,
   boxShadow: 24,
@@ -32,6 +34,23 @@ const modalStyle = {
   flexDirection: 'column',
   alignItems: 'center',
   outline: 'none',
+  scrollbarWidth: 'thin',
+  scrollbarColor: 'rgba(0,0,0,0.35) transparent',
+  '&::-webkit-scrollbar': {
+    width: '10px',
+  },
+  '&::-webkit-scrollbar-track': {
+    background: 'transparent',
+  },
+  '&::-webkit-scrollbar-thumb': {
+    backgroundColor: 'rgba(0,0,0,0.35)',
+    borderRadius: '12px',
+    border: '2px solid transparent',
+    backgroundClip: 'content-box',
+  },
+  '&::-webkit-scrollbar-thumb:hover': {
+    backgroundColor: 'rgba(0,0,0,0.5)',
+  },
 };
 
 const StaffModal: React.FC<StaffModalProps> = ({ open, onClose, staff }) => {

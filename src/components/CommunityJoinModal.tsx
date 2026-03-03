@@ -8,6 +8,16 @@ import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Checkbox from '@mui/material/Checkbox';
+import {
+  ChatBubbleLeftRightIcon,
+  ClipboardDocumentListIcon,
+  FaceSmileIcon,
+  HandRaisedIcon,
+  HeartIcon,
+  NoSymbolIcon,
+  ShieldExclamationIcon,
+  SparklesIcon,
+} from '@heroicons/react/24/solid';
 import { AnimatedButton } from './AnimatedButton';
 
 interface CommunityJoinModalProps {
@@ -24,12 +34,29 @@ const modalStyle = {
   maxHeight: '90vh',
   overflowY: 'auto',
   bgcolor: 'background.paper',
-  borderRadius: 4,
+  borderRadius: 2,
   boxShadow: 24,
   p: { xs: 4, sm: 6 },
   display: 'flex',
   flexDirection: 'column',
   outline: 'none',
+  scrollbarWidth: 'thin',
+  scrollbarColor: 'rgba(0,0,0,0.35) transparent',
+  '&::-webkit-scrollbar': {
+    width: '10px',
+  },
+  '&::-webkit-scrollbar-track': {
+    background: 'transparent',
+  },
+  '&::-webkit-scrollbar-thumb': {
+    backgroundColor: 'rgba(0,0,0,0.35)',
+    borderRadius: '12px',
+    border: '2px solid transparent',
+    backgroundClip: 'content-box',
+  },
+  '&::-webkit-scrollbar-thumb:hover': {
+    backgroundColor: 'rgba(0,0,0,0.5)',
+  },
 };
 
 export const CommunityJoinModal: React.FC<CommunityJoinModalProps> = ({
@@ -61,17 +88,19 @@ export const CommunityJoinModal: React.FC<CommunityJoinModalProps> = ({
           component='h2'
           fontWeight='bold'
           gutterBottom
-          sx={{ pr: 3 }}
+          sx={{ pr: 3, display: 'flex', alignItems: 'center', gap: 1 }}
         >
-          🎉 Únete a nuestra Comunidad
+          <SparklesIcon width={28} height={28} />
+          Únete a nuestra Comunidad
         </Typography>
 
         <Typography
           variant='body2'
           color='text.secondary'
-          sx={{ mb: 4, fontWeight: 500 }}
+          sx={{ mb: 4, fontWeight: 500, display: 'flex', alignItems: 'center', gap: 1 }}
         >
-          Bienvenido al grupo de WhatsApp de JavaScript Chile 💛
+          Bienvenido al grupo de WhatsApp de JavaScript Chile
+          <HeartIcon width={18} height={18} />
         </Typography>
 
         <Box
@@ -86,35 +115,56 @@ export const CommunityJoinModal: React.FC<CommunityJoinModalProps> = ({
           <Typography
             variant='h6'
             fontWeight='bold'
-            sx={{ fontSize: '1rem' }}
+            sx={{ fontSize: '1rem', display: 'flex', alignItems: 'center', gap: 1 }}
           >
-            📋 Resumen del Código de Conducta
+            <ClipboardDocumentListIcon width={18} height={18} />
+            Resumen del Código de Conducta
           </Typography>
 
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
             <Typography variant='body2' sx={{ lineHeight: 1.6 }}>
-              <strong>Nuestra Comunidad es Inclusiva 🤝</strong>
+              <strong>
+                <Box component='span' sx={{ display: 'inline-flex', verticalAlign: 'middle', mr: 0.5 }}>
+                  <HandRaisedIcon width={16} height={16} />
+                </Box>
+                Nuestra Comunidad es Inclusiva
+              </strong>
               <br />
               Todos son bienvenidos sin importar género, raza, orientación sexual,
               capacidades o creencias.
             </Typography>
 
             <Typography variant='body2' sx={{ lineHeight: 1.6 }}>
-              <strong>Cero Tolerancia al Acoso 🚫</strong>
+              <strong>
+                <Box component='span' sx={{ display: 'inline-flex', verticalAlign: 'middle', mr: 0.5 }}>
+                  <NoSymbolIcon width={16} height={16} />
+                </Box>
+                Cero Tolerancia al Acoso
+              </strong>
               <br />
               No toleramos abuso físico/verbal, intimidación, acecho, ni contenido
               inapropiado de ninguna forma o contexto.
             </Typography>
 
             <Typography variant='body2' sx={{ lineHeight: 1.6 }}>
-              <strong>Respeto y Profesionalismo 💬</strong>
+              <strong>
+                <Box component='span' sx={{ display: 'inline-flex', verticalAlign: 'middle', mr: 0.5 }}>
+                  <ChatBubbleLeftRightIcon width={16} height={16} />
+                </Box>
+                Respeto y Profesionalismo
+              </strong>
               <br />
               Mantén un tono respetuoso. Cualquier violación resultará en
               expulsión del grupo y futuros eventos.
             </Typography>
 
             <Typography variant='body2' sx={{ lineHeight: 1.6 }}>
-              <strong>Reporta Problemas 🆘</strong>
+              <strong>
+                <Box component='span' sx={{ display: 'inline-flex', verticalAlign: 'middle', mr: 0.5 }}>
+                  <ShieldExclamationIcon width={16} height={16} />
+                </Box>
+                Reporta Problemas
+              </strong>
               <br />
               Si eres víctima o testigo de acoso, contacta inmediatamente a los
               moderadores.
@@ -131,7 +181,9 @@ export const CommunityJoinModal: React.FC<CommunityJoinModalProps> = ({
             >
               Somos una comunidad inclusiva que valora la diversidad. Si no estás
               de acuerdo con estos valores, probablemente no sea el lugar para ti
-              😉
+              <Box component='span' sx={{ display: 'inline-flex', ml: 1, verticalAlign: 'middle' }}>
+                <FaceSmileIcon width={16} height={16} />
+              </Box>
             </Typography>
           </Box>
         </Box>
@@ -154,20 +206,32 @@ export const CommunityJoinModal: React.FC<CommunityJoinModalProps> = ({
 
         <AnimatedButton
           variant='contained'
-          color='primary'
           href='https://chat.whatsapp.com/GXBnfGrTbfvBo8KxOtMOZL?mode=gi_t'
           target='_blank'
           rel='noopener noreferrer'
           fullWidth
           disabled={!accepted}
-          hoverColor='#FFE970'
+          hoverColor='#2A2A2A'
           sx={{
             py: 2,
+            borderRadius: '16px',
+            bgcolor: '#1A1A1A',
+            color: '#FFFFFF',
+            border: '1px solid #343434',
+            boxShadow: 'none',
             opacity: accepted ? 1 : 0.5,
             cursor: accepted ? 'pointer' : 'not-allowed',
+            '&:hover': {
+              color: '#FFFFFF',
+              borderColor: '#4A4A4A',
+              boxShadow: 'none',
+            },
           }}
         >
-          ✨ Ir al Grupo de WhatsApp
+          <Box component='span' sx={{ display: 'inline-flex', alignItems: 'center', gap: 1 }}>
+            <SparklesIcon width={18} height={18} />
+            Ir al Grupo de WhatsApp
+          </Box>
         </AnimatedButton>
       </Box>
     </Modal>
