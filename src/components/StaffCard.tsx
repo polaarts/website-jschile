@@ -22,7 +22,8 @@ export const StaffCard: React.FC<StaffCardProps> = ({
 }) => {
   const [isHovered, setIsHovered] = useState(false);
 
-  const imageSize = 100;
+  const imageSize = size === 'large' ? 100 : 88;
+  const hasImage = Boolean(staff.imageUrl && staff.imageUrl !== '#');
 
   return (
     <Box
@@ -67,12 +68,37 @@ export const StaffCard: React.FC<StaffCardProps> = ({
               position: 'relative',
               zIndex: 1,
               overflow: 'hidden',
-              backgroundImage: `url(${staff.imageUrl})`,
+              backgroundImage: hasImage ? `url(${staff.imageUrl})` : 'none',
               backgroundSize: 'cover',
               backgroundPosition: 'center',
+              backgroundColor: hasImage ? 'transparent' : 'grey.200',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
               filter: isExStaff && !isHovered ? 'grayscale(100%)' : 'grayscale(0%)',
             }}
-          />
+          >
+            {!hasImage && (
+              <Box
+                component='svg'
+                viewBox='0 0 64 64'
+                aria-label={`Avatar placeholder de ${staff.fullName}`}
+                sx={{
+                  width: imageSize * 0.6,
+                  height: imageSize * 0.6,
+                }}
+              >
+                <circle cx='32' cy='24' r='10' fill='none' stroke='#424242' strokeWidth='3' />
+                <path
+                  d='M14 52c3.5-8.5 11-13 18-13s14.5 4.5 18 13'
+                  fill='none'
+                  stroke='#424242'
+                  strokeWidth='3'
+                  strokeLinecap='round'
+                />
+              </Box>
+            )}
+          </Box>
         </motion.div>
 
         <Typography
